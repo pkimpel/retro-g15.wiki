@@ -1,5 +1,4 @@
-# Using the Control Panel
-
+## Using the Control Panel
 
 The Bendix G-15 had a minimalist Control Panel on the front of its cabinet. The panel had two sections, with the paper tape reader and punch devices on top, and a number of neon indicator lamps, meters, and switches below.
 
@@ -161,6 +160,8 @@ If you want to load a different tape image than PPR, then before clicking **RESE
 
 Once the first two blocks of the initial tape image have been loaded, the green **READY** light illuminates and the emulator is ready for use. If you click **RESET** without a tape image loaded into the paper tape reader, the system reset mechanism will succeed, the green **READY** light will illuminate, and the emulator will be usable, but there will be no Number Track data on the CN track.
 
+The **RESET** button can be clicked at any time the processor is in a halted state. This will restart the system reset process and read the next two blocks from whatever tape image is loaded, if any.
+
 The **OFF** button "powers off" (shuts down) the emulator. Clicking it stops the processor, cancels any input/output operation in progress, and returns to the emulator home page. Any buffered output for the paper tape punch and typewriter is lost, so be sure to save anything you want to keep before clicking this button.
 
 
@@ -183,7 +184,7 @@ This standard-usage violation detection mechanism is a work in progress and is i
 
 To the right of the CODE VIOLATION controls is a G-15 logo. Double-clicking this logo will open the emulator's Diagnostic Panel in another window.
 
-![retro-g15 Diagnostic Panel](images/DdiagnosticPanel.png)
+![retro-g15 Diagnostic Panel](images/Diagnostic-Panel.png)
 
 This panel is intended as a monitoring and debugging tool for the emulator, but it can be an interesting thing to view during normal operations. It shows the current drum location, current command location, the fields of the current command word, the AR and two-word registers, plus several significant flip-flops. It shows all four of the four-word (fast) drum lines. You may also select a single 108-word (long) drum line for display. The red lamps show individual bits in the registers, while the register captions show the decimal value of those registers.
 
