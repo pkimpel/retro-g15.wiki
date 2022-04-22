@@ -1,5 +1,4 @@
-# Getting Started with the retro-g15 Emulator
-
+## Getting Started with the retro-g15 Emulator
 
 The retro-g15 emulator is an implementation of the Bendix G-15D computer system. The G-15 was a mid-1950s, vacuum tube, binary, drum-memory system. This page describes how to set up and start the emulator.
 
