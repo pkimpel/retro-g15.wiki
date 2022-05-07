@@ -27,16 +27,16 @@ In the emulator, punched tape is represented by a text box next to the **PUNCH**
 
 To "tear off" the tape and access the punched data, click the **UNLOAD** button to the right of the text box. This will open a temporary window, copy the contents of the punch output buffer to that window, and clear the output buffer.
 
-From the temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save directly on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
 
 The punch operates at 17.2 characters per second, one character every two drum cycles. The capacity of the punch output buffer is about 262,000 characters, which represents about four hours of continuous punching. Once this limit is reached, further punch output is discarded by the emulator until the buffer is unloaded.
 
 
 ## Paper Tape Reader
 
-Paper tape images are ordinary ASCII text files. A basic G-15 system supported only hexadecimal input and output, using digits 0-9 and u-z (instead of the more common 0-9 and a-f convention). The paper tape devices used a five-bit code, as follows:
+Paper tape images are ordinary ASCII text files. A basic G-15 system supported only hexadecimal input and output, using digits 0-9 and letters u-z (instead of the more common 0-9 and a-f convention). The paper tape devices used a five-bit code, as follows:
 
-  * If the fifth bit is a 1 (representing a hole in the tape), the tape frame is a data digit and the other four bits indicate the hexadecimal value of that digit.
+  * If the fifth bit is a 1 (representing a hole in the tape), the tape frame is a data digit and the other four bits indicate the hexadecimal value of that digit, 0-9 and u-z.
   * If the fifth bit is zero, then the fourth bit is ignored, and the remaining three bits represent a binary control or punctuation code, thus:
     * `000` = 0: " " -- Space (ignored on input by the reader)
     * `001` = 1: "-" -- Minus sign
@@ -44,7 +44,7 @@ Paper tape images are ordinary ASCII text files. A basic G-15 system supported o
     * `011` = 3: "T" -- Tabulate
     * `100` = 4: "S" -- Stop (end of block, halts the reader)
     * `101` = 5: "/" -- Reload (copies four words from line 23 to line 19)
-    * `110` = 6: "." -- Period (used for decimal points)
+    * `110` = 6: "P" -- Period (used for decimal points, "." is also accepted on input)
     * `111` = 7: "~" -- Wait (on input, this is treated the same as a zero digit; on output, it indicates a digit in memory was skipped)
 
 The characters in quotes above are the codes used by the emulated punch on output and recognized by the emulated reader on input. The punch outputs hexadecimal u-z in lower case, but the reader recognizes all letter codes a case-insensitive manner. Any characters in the file other than those specified above are simply ignored by the reader. The punch will output an ASCII new-line sequence after each "/" or "S" code, which will then be ignored by the reader on input.
@@ -60,7 +60,7 @@ The reader operates at a speed of 250 characters (tape frames) per second. The c
 
 ## Neon Lamps
 
-The middle section of the panel has neon lamps showing a subset of the internal state of the system:
+The middle section of the panel has neon lamps showing a portion of the internal state of the system:
 
   * **CHARACTERISTIC** -- The "characteristic" bits from the current command word.
   * **COMMAND LINE** -- The contents of the CD register, indicating which drum line is currently supplying command words. Values 0-5 indicate lines 0-5, 6 indicates line 19, and 7 indicates line 23.
@@ -86,13 +86,13 @@ Below the neon lamps are three sets of radio buttons that represent three switch
 
 ### ENABLE Switch
 
-The **ENABLE** switch (also known as the "safety" switch) controls whether certain keyboard keys send commands to the G-15 hardware. The G-15 did not have an operating system to interpret keystrokes. Instead, the A, B, C, F, I, M, P, Q, R, S, T, 0, 1, 2, 3, 4, 5, 6, 7, /, -, TAB, and RETURN keys on the typewriter keyboard were hardwired directly into the G-15 logic circuits and operated as if they were buttons on a control panel. The signals from these keys were gated by the **ENABLE** switch, however, so that if that switch was in the right-hand (off) position, such keystrokes were ineffective.
+The **ENABLE** switch (also known as the "safety" switch) controls whether certain keyboard keys send commands to the G-15 hardware. The G-15 did not have an operating system to interpret keystrokes. Instead, the A, B, C, F, I, M, P, Q, R, S, T, 0, 1, 2, 3, 4, 5, 6, 7, /, -, TAB, and RETURN keys on the typewriter keyboard were hardwired directly into the G-15 logic circuits and operated as if they were push-buttons on a control panel. The signals from these keys were gated by the **ENABLE** switch, however, so that if that switch was in the right-hand (off) position, such keystrokes were ineffective.
 
-For example, ENABLE+S causes any current input/output operation to be canceled. ENABLE+A causes the contents of the AR register to be typed out. See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, "CONTROL KEYS (With Enable Switch ON)," starting on page 22, for a list of all the keyboard commands and their functions.
+For example, ENABLE+S causes any current input/output operation to be canceled. ENABLE+A causes the contents of the AR register to be typed out. See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, section "CONTROL KEYS (With Enable Switch ON)," starting on page 22, for a list of all the keyboard commands and their functions.
 
-The switch can be turned on by clicking either its left-hand radio button or its **ON** caption. It can be turned off by clicking either its right-hand radio button or the **ENABLE** caption. The switch in its on state also suspends typewriter output until it is turned off again. The suspended output is not lost, just delayed until the switch is turned off.
+The switch can be turned on by clicking either its left-hand radio button or its **ON** caption. It can be turned off by clicking either its right-hand radio button or the **ENABLE** caption. The switch in its "on" state also suspends typewriter output until it is turned off again. The suspended output is not lost, just delayed until the switch is turned off.
 
-With the retro-g15 emulator running in a browser window, it is somewhat inconvenient to turn the switch on, type one or more control keys, then turn the switch off, so the emulator provides a convenient shortcut. The keyboard ESC key can be used like a shift key. When the ESC key is pressed, the **ENABLE** switch turns on; when the ESC key is released, the switch turns off. Therefore, you can simply press and hold the ESC key to enter control commands.
+With the retro-g15 emulator running in a browser window, it is somewhat inconvenient to turn the switch on, type one or more control keys, then turn the switch off, so the emulator provides a convenient shortcut. The keyboard **ESC** key can be used like a shift key. When the ESC key is pressed, the **ENABLE** switch turns on; when the ESC key is released, the switch turns off. Therefore, you can simply press and hold the ESC key along with one of the other keys listed above to enter control commands.
 
 Note that the emulator will receive keystrokes from your workstation keyboard only when its window has the input focus, i.e., when that browser window is the currently selected window on your display.
 
@@ -110,7 +110,7 @@ The switch setting can be changed by either clicking one of the radio buttons or
 
 ### COMPUTE Switch
 
-The **COMPUTE** switch controls the operating state of the processor. In its center (off) position, the processor is halted. Changing the switch to this position will halt the processor at the end of the currently executing command.
+The **COMPUTE** switch controls the operating state of the processor. In its center (off) position, the processor is halted. Changing the switch to this position will halt the processor at the end of the currently executing command, although any input/output operation in progress will continue until it is completed.
 
 Changing the switch to the **GO** position will start the processor at the next command to be executed, as determined by the N field of the prior instruction or the effect of the ENABLE+F and ENABLE+C keyboard control commands.
 
@@ -121,7 +121,7 @@ When the processor is halted, it can be restarted by changing the **COMPUTE** sw
 
 ## Typewriter Input and Output
 
-The typewriter device used with the G-15 was a standard IBM Model B electric typewriter. Various carriage widths were available, from 80 to 132 columns.
+The typewriter device used with the G-15 was a standard IBM Model B electric typewriter. Various carriage widths were available, ranging from 80 to 132 columns.
 
 The white area below the Control Panel represents the "paper" of the typewriter.  The emulator models the 132-column carriage but displays only 90 characters at time. Lines longer than that will scroll horizontally.
 
@@ -129,64 +129,64 @@ When the emulator's browser window has the input focus (i.e., it is the currentl
 
 See [ENABLE Switch](#enable-switch) above for information on its use with the keyboard.
 
-When a program has executed a Type In input-output command, the **INPUT-OUTPUT** lamps on the Control Panel will have the configuration 01100. If the **ENABLE** switch is off, keystrokes on your workstation keyboard will be accepted for data entry. Only the 0-9, U-Z, -, /, S, TAB, and RETURN keys will be recognized, however. Note that while the period (.) character can be generated on output, that key is ignored on input.
+When a program has executed a Type In input-output command, the **INPUT-OUTPUT** lamps on the Control Panel will have the configuration 01100. If the **ENABLE** switch is off, keystrokes on your workstation keyboard will be accepted for data entry. Only the 0-9, U-Z, -, /, S, TAB, and RETURN keys will be recognized in this mode, however. Note that while the period (.) character can be generated on output, that key is ignored on input from the keyboard.
 
-Entering data into the system using the typewriter keyboard requires special actions on your part to manage the buffering of the data on the drum and to terminate the input-output operation. See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, "CONTROL KEYS (with Enable Switch Off)" and "DATA INPUT KEYS," both starting on page 24, for information on using the typewriter keyboard for data entry.
+Entering data into the system using the typewriter keyboard requires special actions on your part to manage the buffering of the data on the drum and to terminate the input-output operation. See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, sections "CONTROL KEYS (with Enable Switch Off)" and "DATA INPUT KEYS," both starting on page 24, for information on using the typewriter keyboard for data entry.
 
-All typed characters will be echoed to the paper, regardless whether they are recognized by the emulator or not. If the typewriter is not otherwise in use by the system, you can type notes and use the RETURN key to provide vertical spacing between lines of output.
+All typed characters will be echoed to the paper, regardless whether they are recognized by the system or not. If the typewriter is not otherwise in use, you can type notes on it and use the RETURN key to insert vertical spacing between lines of output.
 
 To save the contents of the typewriter paper, double-click anywhere in the paper area. The emulator will open a temporary window, copy the contents of the paper to it, and clear both the paper area and the typewriter output buffer.
 
-From the temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
 
-The typewriter operates at a speed of 8.6 characters per second, one character every four drum cycles. Tab stops are hardwired at every eight columns. The capacity of the typewriter's output buffer is 10,000 lines, which typically provides several hours of printing. When this limit is exceeded, the oldest lines are discarded.
+The typewriter operates at a speed of 8.6 characters per second, one character every four drum cycles. Tab stops are hardwired at every five columns (6, 11, 16, 21,...). The capacity of the typewriter's output buffer is 10,000 lines, which typically provides several hours of printing. When this limit is exceeded, the oldest lines are discarded.
 
 Finally, note that since the basic G-15 was capable only of hexadecimal input and output, the typewriter cannot be used by G-15 software for general alphanumeric text input and output. The optional AN alphanumeric accessory mentioned above was capable of handling full alphanumeric text, but it used a separate Flexowriter device for that purpose, not the standard typewriter.
 
 
 ## System Power and Reset
 
-In the area of the Control Panel below the **ENABLE** switch are two buttons and two lights. These emulate similar buttons and lights on the real G-15 panel.
+On the left side of the area below the **ENABLE** switch on the Control Panel are two buttons and two lights. These emulate similar buttons and lights on the real G-15 panel.
 
 When you initialize the emulator by clicking the **Start the Emulator** button on the home page, the Control Panel will overlay the home page. The **DC** and **READY** lamps will not be lit. This emulates the state of a real system after AC power had been turned on but before the DC power supplies had been sequenced up.
 
-To "power up" the emulator, click the green **RESET** button. On a real system, you had to hold this button down until the red **DC** lamp illuminated, indicating that the DC power supplies were available. In the emulator, this process is instantaneous -- the red lamp turns on immediately and a simple click is all that is required.
+To "power up" the emulator, click the green **RESET** button. On a real system, you had to hold this button down until the red **DC** lamp illuminated, indicating that the DC power supplies had become available. In the emulator, this process is instantaneous -- the red lamp turns on immediately and a simple click is all that is required.
 
-At that point the emulator, like a real G-15, expects a paper tape image to have been loaded, and that the first block on that image is the data for the system's Number Track (known as CN in the logic diagrams), which provided timing and control signals to the hardware. The emulator does not use the Number Track, but a program can read its contents and make use of that data, so the data should be present.
+At that point the emulator, like a real G-15, expects a paper tape image to have been loaded, and that the first block on that image is the data for the system's Number Track (known as CN in the technical documentation), which provided timing and control signals to the hardware. The emulator does not use the Number Track, but a program can read its contents and make use of that data, so the data should be present.
 
 As a convenience, the emulator automatically preloads the paper tape reader's input buffer with the tape image for the PPR (Program Preparation Routine) utility. By default, simply pressing **RESET** after initialization will load the Number Track and the second block on the tape, which is the PPR loader.
 
 If you want to load a different tape image than PPR, then before clicking **RESET**, click the reader's **UNLOAD** button, select a file with the desired tape image, and then click **RESET**.
 
-Once the first two blocks of the initial tape image have been loaded, the green **READY** light illuminates and the emulator is ready for use. If you click **RESET** without a tape image loaded into the paper tape reader, the system reset mechanism will succeed, the green **READY** light will illuminate, and the emulator will be usable, but there will be no Number Track data on the CN track.
+Once the first two blocks of the initial tape image have been loaded, the green **READY** light illuminates and the emulator is ready for use. If you click **RESET** without a tape image loaded into the paper tape reader, the system reset mechanism will succeed, the green **READY** light will illuminate, and the emulator will be usable, but there will be no Number Track data present on the CN track.
 
-The **RESET** button can be clicked at any time the processor is in a halted state. This will restart the system reset process and read the next two blocks from whatever tape image is loaded, if any.
+The **RESET** button can be clicked at any time the processor is in a halted state. This will restart the system-reset process, and if a tape image is currently loaded, read the next two blocks from it.
 
 The **OFF** button "powers off" (shuts down) the emulator. Clicking it stops the processor, cancels any input/output operation in progress, and returns to the emulator home page. Any buffered output for the paper tape punch and typewriter is lost, so be sure to save anything you want to keep before clicking this button.
 
 
 ## CODE VIOLATION Controls
 
-To the right of the System Power and Reset controls are three items, a red button labeled **RESET**, an amber lamp, and a toggle switch labeled **HALT**. These were not present on a real G-15 and are an experimental artifact of the emulator.
+To the right of the System Power and Reset controls are three items, a red button labeled **CLEAR**, an amber lamp, and a toggle switch labeled **STOP**. These were not present on a real G-15 and are an experimental artifact of the emulator.
 
-The G-15 is a very unusual architecture, heavily influenced by Alan Turing's [NPL Pilot Ace](https://en.wikipedia.org/wiki/Pilot_ACE), and using a source-to-destination command model rather than the more common operation code/operand address model. Because of this, the command words have a lot of configurations for which the behavior is not specified in the documentation, although they could probably be deduced with some effort from the logic diagrams. This sort of thing is very difficult to deal with in an emulator like retro-g15, which operates more or less at a word level, not a clock level.
+The G-15 is a very unusual architecture, heavily influenced by Alan Turing's [NPL Pilot Ace](https://en.wikipedia.org/wiki/Pilot_ACE), and using a source-to-destination command model rather than the more common operation code/operand address model. Because of this, the command words have a lot of configurations for which the behavior is not specified in the documentation, although they could probably be deduced with some effort from the logic diagrams. This sort of thing is very difficult to deal with in an emulator like retro-g15, which operates more or less at a word level, not a bit level.
 
-The user documentation for the system described what might be referred to as "standard commands" for which the behavior was reasonably well defined. When programmers departed from those standard patterns (and in the 1950s, programmers did whatever they could get away with to optimize their code, damnation to any longer-term consequences) that may have resulted in predictable behavior, but that specific behavior is quite difficult to determine with the information we have available almost 70 years later.
+The user documentation for the system described what might be referred to as "standard commands" for which the behavior was reasonably well defined. When programmers departed from those standard patterns (and in the 1950s, programmers did whatever they could get away with to optimize their code), that may have resulted in predictable behavior, but that specific behavior is quite difficult to determine with the information we have available almost 70 years later.
 
-Thus, the **CODE VIOLATION** controls represent an attempt to identify situations where the software is doing something the emulator may not handle properly. When the emulator recognizes such a situation, it illuminates the amber lamp. If the **HALT** switch is in the up position (click it to change), the processor will halt. Clicking the **RESET** button simply turns off the amber lamp.
+Thus, the **CODE VIOLATION** controls represent an attempt to identify situations where the software is doing something the emulator may not handle properly. When the emulator recognizes such a situation, it illuminates the amber lamp. If the **STOP** switch is in the up position (click it to change), the processor will halt. Clicking the **CLEAR** button simply turns off the amber lamp.
 
-Each time a violation of this type is detected an entry that identifies the command being executed is written to the JavaScript console log. This log can be inspected using the browser's developer tools.
+Each time a violation of this type is detected, an entry that identifies the command being executed is written to the emulator's JavaScript console log. This log can be inspected using the browser's developer tools.
 
 This standard-usage violation detection mechanism is a work in progress and is intended to assist in improving the emulator's support of G-15 software over time. It is likely not accurate in all cases and should not be relied upon.
 
 
 ## Diagnostic Panel
 
-To the right of the CODE VIOLATION controls is a G-15 logo. Double-clicking this logo will open the emulator's Diagnostic Panel in another window.
+To the right of the CODE VIOLATION controls is a G-15 logo. Double-clicking this logo will open the emulator's Diagnostic Panel in a separate window.
 
 ![retro-g15 Diagnostic Panel](images/Diagnostic-Panel.png)
 
-This panel is intended as a monitoring and debugging tool for the emulator, but it can be an interesting thing to view during normal operations. It shows the current drum location, current command location, the fields of the current command word, the AR and two-word registers, plus several significant flip-flops. It shows all four of the four-word (fast) drum lines. You may also select a single 108-word (long) drum line for display. The red lamps show individual bits in the registers, while the register captions show the decimal value of those registers.
+This panel is intended as a monitoring and debugging tool for the emulator, but it can be interesting to view during normal operations. It shows the current drum location, current command location, the fields of the current command word, the AR and two-word registers, plus several significant flip-flops. It shows all four of the four-word (fast) drum lines. You may also select a single 108-word (long) drum line for display. The red lamps show individual bits in the registers, while the register captions show the decimal value of those registers.
 
 At the bottom of the window are buttons that can be used to start, stop, and single-step the processor.
 
