@@ -59,16 +59,16 @@ In addition, while the emulator is running, it is not a good idea to minimize th
 
 # Next Steps
 
-When it initializes, the emulator preloads the Photo Tape Reader with an image of a bootable paper tape containing the PPR (Program Preparation Routine) utility program. To run this utility immediately after starting the emulator, do the following:
+When it initializes, the emulator preloads the Paper Tape Reader with an image of a bootable paper tape containing the PPR (Program Preparation Routine) utility program. To run this utility immediately after starting the emulator, do the following:
 
   * Click the green **RESET** button on the Control Panel. The system will read two blocks from the tape image, the Number Track required by the hardware and the PPR loader.
   * Click the **GO** button of the **COMPUTE** switch, which will run the loader and read four more blocks from the tape image.
   * Set the **COMPUTE** switch back to its middle (off) position.
   * Press and hold the ESC key (in the emulator, this works like a shift key) to turn on the **ENABLE** switch, press the "`p`" key, and then release the ESC key. This will load the next block of the tape containing decimal conversion and input control routines.
   * Set the **COMPUTE** switch back to the **GO** position.
-  * See the _G-15 Operating Manual_, Part II, "DIRECT CONTROL OF COMPUTER OPERATION," for details.
+  * See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, Part II, "DIRECT CONTROL OF COMPUTER OPERATION," for details.
 
-This preloaded is provided as a convenience. If you wish to load different software, before clicking **RESET**, click the **UNLOAD** button on the right-hand side of the reader's progress bar, use the file picker control to load the tape image you wish, and then click **RESET**. Note that when you click the **RESET** button, the system expects you to have a tape image loaded that has as its first block the data for the system's Number Track. The system reset process reads that block and loads it to the appropriate line on the drum, then reads one more block into memory. This second block is typically a loader for another program.
+This preloaded tape image is provided as a convenience. If you wish to load different software, before clicking **RESET**, click the **UNLOAD** button on the right-hand side of the reader's progress bar, use the file picker control to load the tape image you wish, and then click **RESET**. Note that when you click the **RESET** button, the system expects you to have a tape image loaded that has as its first block the data for the system's Number Track. The system reset process reads that block and loads it to the appropriate line on the drum, then reads one more block into memory. This second block is typically a loader for another program.
 
 <!--
 The main purpose of the retro-g15 emulator is to be able to run G-15 software. A few significant pieces of G-15 software have been found and recovered. The object code tapes for these are in the [software/](https://github.com/pkimpel/retro-g15/tree/master/software) directory of our GitHub project site. These can be downloaded individually and run in the emulator. These projects include:

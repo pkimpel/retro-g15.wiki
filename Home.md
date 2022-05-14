@@ -1,5 +1,3 @@
-## UNDER CONSTRUCTION
-
 ## Retro-G15 Project Wiki
 
 This wiki contains set-up and operating instructions for the retro-g15 emulator, an implementation of the Bendix G-15D computer system.
