@@ -37,17 +37,32 @@ The punch operates at 17.2 characters per second, one character every two drum c
 Paper tape images are ordinary ASCII text files. A basic G-15 system supported only hexadecimal input and output, using digits 0-9 and letters u-z (instead of the more common 0-9 and a-f convention). The paper tape devices used a five-bit code, as follows:
 
   * If the fifth bit is a 1 (representing a hole in the tape), the tape frame is a data digit and the other four bits indicate the hexadecimal value of that digit, 0-9 and u-z.
-  * If the fifth bit is zero, then the fourth bit is ignored, and the remaining three bits represent a binary control or punctuation code, thus:
-    * `000` = 0: " " -- Space (ignored on input by the reader)
-    * `001` = 1: "-" -- Minus sign
-    * `010` = 2: "C" -- Carriage return
-    * `011` = 3: "T" -- Tabulate
-    * `100` = 4: "S" -- Stop (end of block, halts the reader)
-    * `101` = 5: "/" -- Reload (copies four words from line 23 to line 19)
-    * `110` = 6: "." -- Period (used for decimal points, "P" is also accepted on input)
-    * `111` = 7: "~" -- Wait (on input, this is treated the same as data digit "0"; on output, it indicates a digit in memory was intentionally skipped by the punch formatting codes)
 
-The characters in quotes above are the codes used by the emulated punch on output and recognized by the emulated reader on input. The punch outputs hexadecimal u-z in lower case, but the reader recognizes all letter codes in a case-insensitive manner. Any characters in the file other than those specified above are simply ignored by the reader. The punch will output an ASCII new-line sequence after each "/" or "S" code, which will then be ignored by the reader on input.
+  * If the fifth bit is zero, then the fourth bit is ignored, and the remaining three bits represent a binary control or punctuation code, thus:
+    * `0_000` = 0: "` `" -- Space (ignored on input by the reader)
+    * `0_001` = 1: "`-`" -- Minus sign
+    * `0_010` = 2: "`C`" -- Carriage return
+    * `0_011` = 3: "`T`" -- Tabulate
+    * `0_100` = 4: "`S`" -- Stop (end of block, halts the reader)
+    * `0_101` = 5: "`/`" -- Reload (copies four words from line 23 to line 19)
+    * `0_110` = 6: "`.`" -- Period (used for decimal points)
+    * `0_111` = 7: "`H`" -- Wait (on input, this is treated the same as data digit "0"; on output, it indicates a digit in memory was intentionally skipped by the punch formatting codes).
+
+  * Although the G-15 ignored the fourth bit in a tape frame when the fifth bit was zero, the following letter codes can be used to represent such tape frames. Apparently this was of some use in equipment with which the G-15 would exchange tapes. These codes are not output by the G-15 paper tape punch:
+    * `01000`: "`I`" equivalent to "` `", Space
+    * `01001`: "`J`" equivalent to "`-`", Minus sign
+    * `01010`: "`K`" equivalent to "`C`", Carriage return
+    * `01011`: "`L`" equivalent to "`T`", Tabulate
+    * `01100`: "`M`" equivalent to "`S`", Stop
+    * `01101`: "`N`" equivalent to "`/`", Reload
+    * `01110`: "`O`" equivalent to "`.`", Period
+    * `01111`: "`P`" equivalent to "`H`", Wait
+
+The characters in quotes above are the codes used by the emulated punch on output and recognized by the emulated reader on input. The punch outputs hexadecimal u-z in lower case and control codes in upper case, but the reader recognizes all letter codes in a case-insensitive manner.
+
+To allow identification and descriptive information to be included in the file, comments may be included by prefixing them with a "`#`" character. A comment may start at any point in the file, including in the middle of data and control digits. The comment is terminated by the next ASCII carriage return (hex 0D) or line feed (hex 0A) encountered.
+
+Any comments, or any characters in the file other than those specified above, are simply ignored by the reader and do not materially affect the speed with which the file will be read. The punch will output an ASCII new-line sequence after each "/" or "S" code, which will then be ignored by the reader on input.
 
 See the [G-15 Paper Tape Format](http://bitsavers.org/pdf/bendix/g-15/G15_PaperTapeFormat_Jan58.pdf) document for more information on the construction of paper tape data.
 
@@ -107,7 +122,7 @@ If you click **RESET** without a tape image loaded into the paper tape reader, t
 
 The **RESET** button can be clicked at any time the processor is in a halted state. This will restart the system-reset process, and if a tape image is currently loaded, read the next two blocks from it.
 
-The **OFF** button "powers off" (shuts down) the emulator. Clicking it stops the processor, cancels any input/output operation in progress, and returns to the emulator home page. Any buffered output for the paper tape punch and typewriter is lost, so be sure to save anything you want to keep before clicking this button.
+The **OFF** button "powers off" (shuts down) the emulator. _Double-clicking_ it stops the processor, cancels any input/output operation in progress, and returns to the emulator home page. Any buffered output for the paper tape punch and typewriter is lost, so be sure to save anything you want to keep before double-clicking this button.
 
 
 <!--

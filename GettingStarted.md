@@ -70,6 +70,8 @@ When it initializes, the emulator preloads the Paper Tape Reader with an image o
 
 This preloaded tape image is provided as a convenience. If you wish to load different software, before clicking **RESET**, click the **UNLOAD** button on the right-hand side of the reader's progress bar, use the file picker control to load the tape image you wish, and then click **RESET**. Note that when you click the **RESET** button, the system expects you to have a tape image loaded that has as its first block the data for the system's Number Track. The system reset process reads that block and loads it to the appropriate line on the drum, then reads one more block into memory. This second block is typically a loader for another program.
 
+To shut down the emulator, _double-click_ the **OFF** button next to the red **DC** lamp. This will stop the processor if it is running and discard any unsaved output.
+
 <!--
 The main purpose of the retro-g15 emulator is to be able to run G-15 software. A few significant pieces of G-15 software have been found and recovered. The object code tapes for these are in the [software/](https://github.com/pkimpel/retro-g15/tree/master/software) directory of our GitHub project site. These can be downloaded individually and run in the emulator. These projects include:
 
