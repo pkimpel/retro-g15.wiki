@@ -25,11 +25,19 @@ On a real G-15, the paper tape punch was located within the system cabinet behin
 
 In the emulator, punched tape is represented by a text box next to the **PUNCH** caption. This box shows the most recent output of the punch, which scrolls to the left as it is generated.
 
-To "tear off" the tape and access the punched data, click the **UNLOAD** button to the right of the text box. This will open a temporary window, copy the contents of the punch output buffer to that window, and clear the output buffer.
+The punch operates at 17.2 characters per second, one character every two drum cycles. The capacity of the punch output buffer is about 262,000 characters, which represents about four hours of continuous punching. Once this limit is reached, further punch output is discarded by the emulator until the buffer is cleared.
 
-From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save directly on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+To "tear off" the tape and access the punched data, click the **UNLOAD** button to the right of the text box. This will open a small panel on top of that button with additional options to control the punch buffer:
 
-The punch operates at 17.2 characters per second, one character every two drum cycles. The capacity of the punch output buffer is about 262,000 characters, which represents about four hours of continuous punching. Once this limit is reached, further punch output is discarded by the emulator until the buffer is unloaded.
+![G-15 Paper Tape Punch Unload Panel](images/TapePunch-Unload-Panel.png)
+
+  * **Extract** -- Opens a temporary window and copies the contents of the punch output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save directly on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+
+  * **Save** -- Opens a standard save-file dialog to save the buffer contents as a text file on your local system. The dialog provides a default name, which you can change before saving.
+
+  * **Clear** -- Clears the punch buffer and closes the panel.
+
+  * **Close** -- Simply closes the panel.
 
 
 ## Paper Tape Reader
@@ -80,17 +88,28 @@ The reader operates at a speed of 250 characters (tape frames) per second. The c
 The middle section of the panel has neon lamps showing a portion of the internal state of the system:
 
   * **CHARACTERISTIC** -- The "characteristic" bits from the current command word.
+
   * **COMMAND LINE** -- The contents of the CD register, indicating which drum line is currently supplying command words. Binary values 000-101 (0-5) indicate lines 0-5, 110 (6) indicates line 19, and 111 (7) indicates line 23.
   * **NC-AR** -- The state of the CG flip-flop. If lit, the next command will be taken from the AR (accumulator) register rather than the current command line on the drum.
+
   * **SOURCE** -- The source field from the current command word.
+
   * **DESTINATION** -- The destination field from the current command word.
+
   * **INPUT-OUTPUT** -- Indicates the current input/output operation in progress. If the **R** ("Ready") lamp is lit, no I/O is in progress and the I/O subsystem is ready to accept a new command. Otherwise the remaining four bits indicate the device to which the current I/O operation is addressed. See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, page 19, for a list of the I/O device codes.
+
   * **O'FLO** -- Indicates the state of the FO flip-flop, which is set when an arithmetic overflow condition has been detected. The flip-flop is reset when a Test for Overflow command is executed.
+
   * **GO D.A.** -- If lit, the Differential Analyzer accessory is in operation (the retro-g15 emulator does not support this device).
+
   * **HALT** -- If lit, the processor is in a stopped condition, either because it has not yet been started, has been stopped manually using the **COMPUTE** switch, has been stopped programmatically by a Halt command, or the processor has been single-stepped. To start the processor, change the **COMPUTE** switch to the middle (off) position, then to either the **GO** or **BP** position.
+
   * **DB-PR** -- If lit, the current command word has the S/D (double-precision) bit set. This usually indicates the processor will operate on two words at a time.
+
   * **P-SIGN** -- Indicates the state of the IP flip-flop, which carries the sign bit used for multiplication and division in the two-word registers (PN, ID, MQ).
+
   * **TEST** -- Indicates the state of the CQ flip-flop, which holds the result of a test command. When this lamp is lit, the result of the prior test command was "true" and the next instruction will be taken from a memory location one word after it otherwise would.
+
   * **AS** -- Indicates the state of the AS flip-flop. If lit, the input buffer (line 23) will be automatically reloaded when full without the need for a Reload code in the data. This feature is part of the optional Alphanumeric (AN) accessory. The AN is not currently supported by the emulator, but its automatic reload functionality is.
 
 The number in the lower-right corner of this section of the Control Panel indicates the version of the retro-g15 emulator you are running.
@@ -187,21 +206,29 @@ The typewriter device used with the G-15 was a modified IBM Model B electric typ
 
 The white area below the Control Panel represents the "paper" of the typewriter.  The emulator models a 132-column carriage. The width of the paper area will adjust to the width of the browser window, but will not increase beyond the width necessary to display a 132-character line. If the paper area is too narrow to show the full length of the printed text, it will scroll horizontally.
 
-When the emulator's browser window has the input focus (i.e., it is the currently selected window or tab on your desktop), keystrokes on your workstation keyboard will be echoed on the "paper," but unless the **ENABLE** switch is on or a program has initiated a command for typewriter input, these keystrokes will be ignored by the emulator.
+The typewriter operates at a speed of 8.6 characters per second, one character every four drum cycles. Tab stops are hardwired at every five columns (6, 11, 16, 21, ... 131). The capacity of the typewriter's output buffer is 10,000 lines, which typically provides several hours of printing. When this limit is exceeded, the oldest lines are discarded.
 
-See [ENABLE Switch](#enable-switch) above for information on its use with the keyboard.
+When the emulator's browser window has the input focus (i.e., it is the currently selected window or tab on your desktop), keystrokes on your workstation keyboard will be echoed on the "paper," but unless the **ENABLE** switch is on or a program has initiated a command for typewriter input, these keystrokes will be ignored by the emulator. See [ENABLE Switch](#enable-switch) above for information on its use with the keyboard.
 
-When a program has executed a Type In input/output command, the **INPUT-OUTPUT** lamps on the Control Panel will have the configuration 01100. If the **ENABLE** switch is off, keystrokes on your workstation keyboard will be accepted for data entry. Only the 0-9, U-Z, -, /, S, **TAB**, and **RETURN** keys will be recognized in this mode. Note that while the period (.) character can be generated on output, that key is ignored on input.
+When a program has executed a Type In input/output command, the **INPUT-OUTPUT** lamps on the Control Panel will have the configuration 01100. If the **ENABLE** switch is off, keystrokes on your workstation keyboard will be accepted for data entry. Only the 0-9, U-Z, -, /, S, **TAB**, and **RETURN** keys will be recognized in this mode. When typing letters, upper- and lower-case are considered equivalent. Note that while the period (.) character can be generated on output, that key is ignored on input.
 
 Entering data into the system using the typewriter keyboard requires specific actions on your part to manage the buffering of the data on the drum and to terminate the input/output operation. See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, sections "CONTROL KEYS (with Enable Switch Off)" and "DATA INPUT KEYS," both starting on page 24, for information on using the typewriter keyboard for data entry.
 
 All typed characters will be echoed to the paper, regardless whether they are recognized by the system or not. The backspace key is ignored, however. If the typewriter is not otherwise in use, you can type notes on it and use the **RETURN** key to insert vertical spacing between lines of output.
 
-To save the contents of the typewriter paper, double-click anywhere in the paper area. The emulator will open a temporary window, copy the contents of the paper to it, and clear the paper area.
+To save the contents of the typewriter paper, click the three-bar (or "hamburger") menu icon in the upper-right of the paper area. This will open a small panel on top of that icon with additional options to control the typewriter output buffer:
 
-From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+![G-15 Typewriter Unload Panel](images/Typewriter-Unload-Panel.png)
 
-The typewriter operates at a speed of 8.6 characters per second, one character every four drum cycles. Tab stops are hardwired at every five columns (6, 11, 16, 21, ... 131). The capacity of the typewriter's output buffer is 10,000 lines, which typically provides several hours of printing. When this limit is exceeded, the oldest lines are discarded.
+  * **Extract** -- Opens a temporary window and copies the contents of the typewriter output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save directly on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+
+  * **Print** -- Opens a standard print dialog to print the contents of the buffer to a local device. Most modern browsers will also have an option to print to a PDF file.
+
+  * **Save** -- Opens a standard save-file dialog to save the buffer contents as a text file on your local system. The dialog provides a default name, which you can change before saving.
+
+  * **Clear** -- Clears the typewriter output buffer and closes the panel.
+
+  * **Close** -- Simply closes the panel.
 
 Finally, note that since the basic G-15 was capable only of hexadecimal input and output, the typewriter cannot be used by G-15 software for general alphanumeric text input and output. The optional AN alphanumeric accessory mentioned above was capable of handling full alphanumeric text. One variant of this accessory, the ANC-1 (which the emulator does not presently support), allowed the typewriter to accept and print full alphanumeric text under program control.
 
@@ -212,7 +239,19 @@ At the bottom-right of the Control Panel is a G-15 logo. Double-clicking this lo
 
 ![retro-g15 Diagnostic Panel](images/Diagnostic-Panel.png)
 
-This panel is a retro-g15 emulator-specific addition. It is intended primarily as a monitoring and debugging tool for the emulator, but it can be interesting to view during normal operations. It shows the current drum location, current command location, the fields of the current command word, the AR and two-word registers, plus several significant flip-flops. It shows all four of the four-word (fast) drum lines. You may also select a single 108-word (long) drum line for display. The red lamps show individual bits in the registers, while the register captions show the decimal value of those registers.
+This panel is a retro-g15 emulator-specific addition. It is intended primarily as a monitoring and debugging tool for the emulator, but it can be interesting to view during normal operations. It shows the following:
+
+  * Current drum location
+  * Current command location
+  * Several significant flip-flops
+  * The fields of the current command word
+  * The AR and two-word registers
+  * A single 108-word (long) drum line, selected using the **Line** text box.
+  * The four four-word (fast) drum lines.
+
+The red lamps show individual bits in the registers, while the register captions show the decimal value of those registers.
+
+In the upper-right of the window are two representations of the run-time clock, one in stated in drum word-times and one in seconds. The clock is initialized when the emulator is loaded and runs whenever the processor is running.
 
 At the bottom of the window are buttons that can be used to start, stop, and single-step the processor.
 
