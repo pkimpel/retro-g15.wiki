@@ -31,13 +31,13 @@ To "tear off" the tape and access the punched data, click the **UNLOAD** button 
 
 ![G-15 Paper Tape Punch Unload Panel](images/TapePunch-Unload-Panel.png)
 
-  * **Extract** -- Opens a temporary window and copies the contents of the punch output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save directly on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+**Extract** -- Opens a temporary window and copies the contents of the punch output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you save directly the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
 
-  * **Save** -- Opens a standard save-file dialog to save the buffer contents as a text file on your local system. The dialog provides a default name, which you can change before saving.
+**Save** -- Opens a standard save-file dialog to save the buffer contents as a text file on your local system. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
-  * **Clear** -- Clears the punch buffer and closes the panel.
+**Clear** -- Clears the punch buffer and closes the panel.
 
-  * **Close** -- Simply closes the panel.
+**Close** -- Simply closes the panel.
 
 
 ## Paper Tape Reader
@@ -216,19 +216,19 @@ Entering data into the system using the typewriter keyboard requires specific ac
 
 All typed characters will be echoed to the paper, regardless whether they are recognized by the system or not. The backspace key is ignored, however. If the typewriter is not otherwise in use, you can type notes on it and use the **RETURN** key to insert vertical spacing between lines of output.
 
-To save the contents of the typewriter paper, click the three-bar (or "hamburger") menu icon in the upper-right of the paper area. This will open a small panel on top of that icon with additional options to control the typewriter output buffer:
+To save the contents of the typewriter paper, click the three-bar ("hamburger") menu icon in the upper-right of the paper area. This will open a small panel on top of that icon with additional options to control the typewriter output buffer:
 
 ![G-15 Typewriter Unload Panel](images/Typewriter-Unload-Panel.png)
 
-  * **Extract** -- Opens a temporary window and copies the contents of the typewriter output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you do a save directly on the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
+**Extract** -- Opens a temporary window and copies the contents of the typewriter output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. If you save directly from the window, make sure you save as _text_, not HTML. When you are finished, simply close the temporary window.
 
-  * **Print** -- Opens a standard print dialog to print the contents of the buffer to a local device. Most modern browsers will also have an option to print to a PDF file.
+**Print** -- Opens a standard print dialog to print the contents of the buffer to a local device. Most modern browsers also have an option to print to a PDF file.
 
-  * **Save** -- Opens a standard save-file dialog to save the buffer contents as a text file on your local system. The dialog provides a default name, which you can change before saving.
+**Save** -- Opens a standard save-file dialog to save the buffer contents as a text file on your local system. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
-  * **Clear** -- Clears the typewriter output buffer and closes the panel.
+**Clear** -- Clears the typewriter output buffer and closes the panel.
 
-  * **Close** -- Simply closes the panel.
+**Close** -- Simply closes the panel.
 
 Finally, note that since the basic G-15 was capable only of hexadecimal input and output, the typewriter cannot be used by G-15 software for general alphanumeric text input and output. The optional AN alphanumeric accessory mentioned above was capable of handling full alphanumeric text. One variant of this accessory, the ANC-1 (which the emulator does not presently support), allowed the typewriter to accept and print full alphanumeric text under program control.
 
@@ -251,7 +251,7 @@ This panel is a retro-g15 emulator-specific addition. It is intended primarily a
 
 The red lamps show individual bits in the registers, while the register captions show the decimal value of those registers.
 
-In the upper-right of the window are two representations of the run-time clock, one in stated in drum word-times and one in seconds. The clock is initialized when the emulator is loaded and runs whenever the processor is running.
+In the upper-right of the window are two representations of the run-time clock, one stated in drum word-times and one in seconds. The clock is initialized when the emulator is loaded and runs whenever the processor is running.
 
 At the bottom of the window are buttons that can be used to start, stop, and single-step the processor.
 
