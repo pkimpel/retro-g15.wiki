@@ -76,9 +76,13 @@ See the [G-15 Paper Tape Format](http://bitsavers.org/pdf/bendix/g-15/G15_PaperT
 
 Attempting to read from the paper tape reader with an empty input buffer or no tape image loaded causes the I/O operation to hang. The I/O can be manually canceled by keying **ENABLE**+S on the typewriter. See the [Typewriter Switch Panel](#typewriter-switch-panel) section below on the **ENABLE** switch and its use.
 
-You can load multiple tape image files into the reader. They will be concatenated in the reader's buffer in the order loaded and will behave as one long tape image. Note, however, that if you select multiple files at once in the file picker control, the order in which the files are loaded into the buffer is operating system and browser dependent. If you need to control the order of the image data in the buffer, select the files one at a time with separate invocations of the file picker.
+You can load multiple tape image files into the reader. They will be concatenated in the reader's buffer in the order loaded and will behave as one long tape image. Loading a new tape image into the reader after any existing image data in the buffer has been read to its end replaces the existing image data with the new image instead of appending to it.
+
+Note, however, that if you select multiple files at once in the file picker control, the order in which the files are loaded into the buffer is operating system and browser dependent. If you need to control the order of the image data in the buffer, select the files one at a time with separate invocations of the file picker.
 
 The progress meter shows how much unread data is still in the buffer. The meter bar will be all the way to the right after an image file is loaded and will shrink to the left as the data is read, proportionate to the amount of data left in the buffer.
+
+The block number below the progress meter shows how many blocks have been read from the tape buffer. When no tape image is loaded or the tape is fully rewound, the block number will be zero. The block number is incremented at the start of reading a block. It is reset to zero when a tape image is unloaded or when a new tape image is loaded after any existing image has been read to its end.
 
 The reader operates at a speed of 250 characters (tape frames) per second. The capacity of the reader's buffer is limited only by the amount of memory the browser is  willing to allocate for it &ndash; probably at least several megabytes.
 
@@ -266,7 +270,8 @@ As instructions execute, each one will be written to the JavaScript console log 
               TR: 22:  3=800000x  0>  2:  3=800000x
 ```
 
-  * `<TRACE 6>` says that this line was written when the paper tape reader was at or within block number 6 (0-relative) of the currently-mounted paper tape.
+  * `<TRACE 6>` says that this line was written when the currently-mounted
+  paper tape was positioned within or immediately after block number 6 (1-relative) of the currently-mounted paper tape. The block number will be zero if the tape is presently fully rewound or no tape is loaded.
   * `19.u7` is the location of the instruction (line 19, word u7=107)
   * `u.` is termed the "prefix" and in this case indicates an "urgent" (immediate-mode) instruction. `w.` indicates a "wait" (deferred-mode) instruction. If there is no `u` or `w` prefix, then the instruction is in deferred mode, unless either the destination (D) field is 31 (special command) or the T (timing number) field is equal to the instruction word location on the line plus one word (i.e., T=L+1). These special cases are due to convenience optimizations that PPR performs when assembling an instruction and a prefix has not been specified.
   * `04.04.0.22.02` represents the remaining fields of the instruction in T, N, CH, S, D order. The 4-bit of the CH field represents the single/double-precision indicator in the low-order (sign) bit of the word. The two low-order bits of the word indicate the characteristic for the instruction. [Welcome to the coding conventions of 1950s programming.]
