@@ -86,6 +86,8 @@ The block number below the progress meter shows how many blocks have been read f
 
 The reader operates at a speed of 250 characters (tape frames) per second. The capacity of the reader's buffer is limited only by the amount of memory the browser is  willing to allocate for it &ndash; probably at least several megabytes.
 
+Rewinding tape images in the reader is no faster than reading them, which is quite slow, so the emulator provides an alternate method. Double-clicking the progess meter will reset the reader to the beginning of its internal buffer and reset the progress meter and block number accordingly. See the [PAPER TAPE Switch](#paper-tape-switch) section below for the native G-15 method of rewinding the tape.
+
 
 ## Neon Lamps
 
@@ -171,7 +173,7 @@ Also note that the 0-9, U-V, S, -, /, **TAB**, and **RETURN** keys are also used
 
 The **PAPER TAPE** switch is normally left in its middle (off) position. When the switch is changed to its **PUNCH** position, any output to the typewriter is automatically copied to the paper tape punch. When in this mode, the punch operates at the same speed as the typewriter, about eight characters/second. The switch can enable or disable this mode at any time, even while output to the typewriter is in progress.
 
-When the switch is changed to its **REWIND** position, any tape image loaded in the paper tape reader is rewound to its beginning. The switch may be changed back as soon as the rewind initiates. The rewind operation will continue and stop automatically when the beginning of the image is reached.
+When the switch is changed to its **REWIND** position, any tape image loaded in the paper tape reader will begin to rewind at 250 frames/second. Setting the switch back to the middle position will halt the rewind at the beginning of the block currently being backspaced. If the rewind reaches the beginning of the tape, the rewind will terminate and the switch will automatically move back to the middle position (that last part did not happen on a real G-15).
 
 The switch setting can be changed by either clicking one of the radio buttons or a button's corresponding caption. Clicking the **PAPER TAPE** caption sets the switch to its middle (off) position.
 
