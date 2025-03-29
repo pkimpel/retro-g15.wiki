@@ -86,7 +86,7 @@ The block number below the progress meter shows how many blocks have been read f
 
 The reader operates at a speed of 250 characters (tape frames) per second. The capacity of the reader's buffer is limited only by the amount of memory the browser is  willing to allocate for it &ndash; probably at least several megabytes.
 
-Rewinding tape images in the reader is no faster than reading them, which is quite slow, so the emulator provides an alternate method. Double-clicking the progess meter will reset the reader to the beginning of its internal buffer and reset the progress meter and block number accordingly. See the [PAPER TAPE Switch](#paper-tape-switch) section below for the native G-15 method of rewinding the tape.
+Rewinding tape images in the reader is no faster than reading them, which is quite slow, so the emulator provides an alternate method. Double-clicking the progress meter will reset the reader to the beginning of its internal buffer and reset the progress meter and block number accordingly. See the [PAPER TAPE Switch](#paper-tape-switch) section below for the native G-15 method of rewinding the tape.
 
 
 ## Neon Lamps
@@ -147,7 +147,9 @@ If you click **RESET** without a tape image loaded into the paper tape reader, t
 
 The **RESET** button can be clicked at any time the processor is in a halted state. This will restart the system-reset process, and if a tape image is currently loaded, read the next two blocks from it.
 
-The **OFF** button "powers off" (shuts down) the emulator. _Double-clicking_ it stops the processor, cancels any input/output operation in progress, and returns to the emulator home page. Any buffered output for the paper tape punch and typewriter is lost, so be sure to save anything you want to keep before double-clicking this button.
+_Double-clicking_ the **OFF** button "powers off" (shuts down) the emulator. This button is always enabled, but the shutdown will proceed only once the processor is halted and no I/O is in progress. If the button appears to be inoperative, check that the **COMPUTE** switch is in the middle position and that in the **INPUT-OUTPUT** lamps, only the **R** lamp is lit. If necessary, key **ENABLE**+S to cancel the I/O.
+
+After shutting down, the emulator returns to its home page. Any buffered output for the I/O devices is lost, so be sure to save anything you want to keep before double-clicking the **OFF** button.
 
 ## Typewriter Switch Panel
 
@@ -173,7 +175,7 @@ Also note that the 0-9, U-V, S, -, /, **TAB**, and **RETURN** keys are also used
 
 The **PAPER TAPE** switch is normally left in its middle (off) position. When the switch is changed to its **PUNCH** position, any output to the typewriter is automatically copied to the paper tape punch. When in this mode, the punch operates at the same speed as the typewriter, about eight characters/second. The switch can enable or disable this mode at any time, even while output to the typewriter is in progress.
 
-When the switch is changed to its **REWIND** position, any tape image loaded in the paper tape reader will begin to rewind at 250 frames/second. Setting the switch back to the middle position will halt the rewind at the beginning of the block currently being backspaced. If the rewind reaches the beginning of the tape, the rewind will terminate and the switch will automatically move back to the middle position (that last part did not happen on a real G-15).
+When the switch is changed to its **REWIND** position, any tape image loaded in the paper tape reader will begin to rewind at 250 frames/second. Setting the switch back to the middle position will halt the rewind at the beginning of the block currently being backspaced. If the rewind reaches the beginning of the tape, the rewind will terminate and the switch will automatically move back to the middle position (that last part is an artifact of the emulator and did not happen on a real G-15).
 
 The switch setting can be changed by either clicking one of the radio buttons or a button's corresponding caption. Clicking the **PAPER TAPE** caption sets the switch to its middle (off) position.
 
@@ -239,7 +241,7 @@ This panel is a retro-g15 emulator-specific addition. It is intended primarily a
   * The four-word (fast) drum lines
   * A breakpoint insertion tool
 
-The red lamps show individual bits in the registers, while the register captions show the decimal value of those registers.
+The red lamps show individual bits in the registers, while the register captions show the value of those registers. For smaller registers, the value is shown in "PPR hex," e.g., 64 represents decimal 64, but u4 represents decimal 104. For full-word registers, the value is shown both as a decimal integer and as a decimal fraction, i.e., the integer value divided by 2<sup>28</sup> for AR and the even words of two-word registers or the integer value divided by 2<sup>29</sup> for the odd words of two-word registers.
 
 In the upper-right of the window are two representations of the run-time clock, one stated in drum word-times and one in seconds. The clock is initialized when the emulator is loaded and runs whenever the processor is running.
 
@@ -247,7 +249,7 @@ Below the display of the four-word lines is a breakpoint insertion tool. Enterin
 
 By ticking and unticking the **BP** check box, you can change the breakpoint bit in the corresponding word on the drum. Changing the state of the check box changes the word in drum memory immediately.
 
-You can use this tool simply to examine words on drum lines and dissasemble them in PPR format. This doesn't affect anything on the drum unless you toggle the **BP** check box.
+You can use this tool simply to examine words on drum lines and disassemble them in PPR format. This doesn't affect anything on the drum unless you toggle the **BP** check box.
 
 At the bottom of the window are buttons that can be used to start, stop, and single-step the processor.
 
@@ -295,26 +297,18 @@ Below the instruction line, the trace shows any register or drum-line activity t
 A notation such as `n>` where `n` is 0-3 indicates the characteristic transformation that takes place during transfer:
 
   * 0 = TR: no transformation
-  * 1 = AD: convert to/from 2-s complemenent representation
+  * 1 = AD: convert to/from 2-s complement representation
   * 2 = TVA: Transfer via AR (for sources and destinations 0-27) or AV: Transfer Absolute Value (for sources and destinations 28-31)
-  * 3 = AVA: Add via AR (for sources and destinations 0-27) or SU: Substract (for sources and destination 28-31)
+  * 3 = AVA: Add via AR (for sources and destinations 0-27) or SU: Subtract (for sources and destination 28-31)
 
 `FO` is the state of the overflow flip-flop after the instruction executes. A `*` suffix indicates overflow occurred during this operation.
 
 
 ## Instruction Coding Violation Detection
 
-<!--
-To the right of the System Power and Reset controls are three items under the **CODE VIOLATION** caption &ndash; a red button labeled **CLEAR**, an amber lamp, and a toggle switch labeled **STOP**. These were not present on a real G-15 and are an experimental artifact of the emulator.
--->
-
 The G-15 has a very unusual architecture, heavily influenced by the [NPL Pilot Ace](https://en.wikipedia.org/wiki/Pilot_ACE), and uses a source-to-destination command model rather than the more common operation-code/operand-address model. Because of this, the command words have a lot of configurations for which the behavior is not specified in the documentation, although they could probably be deduced with some, perhaps significant, effort from the logic diagrams. This sort of thing is very difficult to deal with in an emulator like retro-g15, which operates more or less at a word level, not a bit level.
 
 The user documentation for the system describes what might be referred to as "standard commands" for which the behavior was reasonably well defined. When programmers departed from those standard patterns (and in the 1950s, programmers did whatever they could get away with to optimize their code), that may have resulted in predictable behavior at the time, but that specific behavior is quite difficult to determine with the information we have available 70 years later.
-
-<!--
-Thus, the **CODE VIOLATION** controls represent an attempt to identify situations where the software is doing something the emulator may not handle properly. When the emulator recognizes such a situation, it illuminates the amber lamp. If the **STOP** switch is in the up position (click it to change), the processor will halt. Clicking the **CLEAR** button simply turns off the amber lamp.
--->
 
 When the emulator recognizes such a situation, an entry that identifies the command being executed is written to the emulator's JavaScript console log. This log can be inspected using the browser's Developer Tools facility.
 
