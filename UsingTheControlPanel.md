@@ -251,7 +251,9 @@ By ticking and unticking the **BP** check box, you can change the breakpoint bit
 
 You can use this tool simply to examine words on drum lines and disassemble them in PPR format. This doesn't affect anything on the drum unless you toggle the **BP** check box.
 
-At the bottom of the window are buttons that can be used to start, stop, and single-step the processor.
+At the bottom-left of the window are buttons that can be used to start, stop, and single-step the processor.
+
+At the bottom-right of the window is a text box labeled **Sound:**. This is used to control Bill Kuker's music-playing enhancement to the emulator. If the box is blank, the player is disabled. To enable it, enter a comma-delimited list of drum line numbers. The player will then continuously convert the bit patterns in all of the words of those lines to sound waves and send them to your system's current audio output device. The data from the lines are played in parallel. The contents of this text box are preserved across closing and re-opening the Diagnostic Panel, but not across emulator restarts.
 
 You can open, close, and re-open the Diagnostic Panel as often as desired. Double-clicking the **OFF** button on the Control Panel will automatically close the Diagnostic Panel window if it is open.
 
