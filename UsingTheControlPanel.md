@@ -232,6 +232,7 @@ At the bottom-right of the Control Panel is a G-15 logo. Double-clicking this lo
 
 This panel is a retro-g15 emulator-specific addition. It is intended primarily as a monitoring and debugging tool for the emulator, but it can be interesting to view during normal operations. It shows the following:
 
+  * Word-time counter and run-time clock
   * Current drum location
   * Current command location
   * Several significant flip-flops
@@ -243,7 +244,7 @@ This panel is a retro-g15 emulator-specific addition. It is intended primarily a
 
 The red lamps show individual bits in the registers, while the register captions show the value of those registers. For smaller registers, the value is shown in "PPR hex," e.g., 64 represents decimal 64, but u4 represents decimal 104. For full-word registers, the value is shown both as a decimal integer and as a decimal fraction, i.e., the integer value divided by 2<sup>28</sup> for AR and the even words of two-word registers or the integer value divided by 2<sup>29</sup> for the odd words of two-word registers.
 
-In the upper-right of the window are two representations of the run-time clock, one stated in drum word-times and one in seconds. The clock is initialized when the emulator is loaded and runs whenever the processor is running.
+In the upper-right of the window are two representations of the run-time clock, one stated in drum word-times and one in seconds. The clock is initialized when the emulator is loaded and runs whenever the processor is running. You can reset the word-time and run-time counters to zero at any time by double-clicking anywhere in the top line of the panel.
 
 Below the display of the four-word lines is a breakpoint insertion tool. Entering a drum line (or track) number and a word position in their respective text boxes will load that word from the drum memory into the field following the **Word** box and display the word in a PPR-like format. If the breakpoint (BP) bit in the word is set, the **BP** check box will be ticked. Only lines 0-23 can be accessed using this tool.
 
@@ -269,15 +270,16 @@ Then on the emulator Control Panel, double-click the emulator version number to 
 As instructions execute, each one will be written to the JavaScript console log as one or more lines. The first line will be an interpretation of the instruction in a PPR-like format. Subsequent lines will show the register or drum line activity during the instruction's Transfer state. For example:
 
 ```
-<TRACE  6> 19.u7: u.04.04.0.22.02
+<TRACE  6>    58104: 19.u7: u.04.04.0.22.02
               TR: 22:  0=    110  0>  2:  0=    110
               TR: 22:  1=     x0  0>  2:  1=     x0
               TR: 22:  2=     34  0>  2:  2=     34
               TR: 22:  3=800000x  0>  2:  3=800000x
 ```
 
-  * `<TRACE 6>` says that this line was written when the currently-mounted
+  * `<TRACE 6>` indicates that this line was written when the currently-mounted
   paper tape was positioned within or immediately after block number 6 (1-relative) of the currently-mounted paper tape. The block number will be zero if the tape is presently fully rewound or no tape is loaded.
+  * `58104` is the drum word-time counter at the point that the command was read and loaded into the processor and prepared for execution.
   * `19.u7` is the location of the instruction (line 19, word u7=107)
   * `u.` is termed the "prefix" and in this case indicates an "urgent" (immediate-mode) instruction. `w.` indicates a "wait" (deferred-mode) instruction. If there is no `u` or `w` prefix, then the instruction is in deferred mode, unless either the destination (D) field is 31 (special command) or the T (timing number) field is equal to the instruction word location on the line plus one word (i.e., T=L+1). These special cases are due to convenience optimizations that PPR performs when assembling an instruction and a prefix has not been specified.
   * `04.04.0.22.02` represents the remaining fields of the instruction in T, N, CH, S, D order. The 4-bit of the CH field represents the single/double-precision indicator in the low-order (sign) bit of the word. The two low-order bits of the word indicate the characteristic for the instruction. [Welcome to the coding conventions of 1950s programming.]
