@@ -23,7 +23,7 @@ Each of these items is discussed in more detail below.
 
 On a real G-15, the paper tape punch was located within the system cabinet behind the paper tape reader. Punched tape came out through a slot just above the reader and fell to the floor. There was no take-up reel. A switch allowed you to run out the tape so that it could be torn off after punching.
 
-In the emulator, punched tape is represented by a text box next to the **PUNCH** caption. This box shows the most recent output of the punch, which scrolls to the left as it is generated.
+In the emulator, punched tape is represented by a text box next to the **PUNCH** caption. This box shows the most recent output of the punch, which scrolls to the left as it is generated. Blank frames in this text box are shown as middle-dot <code>&middot;</code> characters for the purpose of visualization, but in a saved tape image (see below) they will be represented as spaces.
 
 The punch operates at 17.2 characters per second, one character every two drum cycles. The capacity of the punch output buffer is about 262,000 characters, which represents about four hours of continuous punching. Once this limit is reached, further punch output is discarded by the emulator until the buffer is cleared.
 
@@ -193,15 +193,19 @@ When the processor is halted, it can be restarted by changing the **COMPUTE** sw
 
 ## Typewriter Input and Output
 
-The typewriter device used with the G-15 was a modified IBM Model B electric typewriter. Various carriage widths were available, ranging from 80 to 132 columns.
+The typewriter device used with the G-15 was a modified IBM Model B electric typewriter. Various carriage widths were available, ranging from 80 to about 270 columns.
 
 The white area below the Control Panel represents the "paper" of the typewriter.  The emulator models a 132-column carriage. The width of the paper area will adjust to the width of the browser window, but will not increase beyond the width necessary to display a 132-character line. If the paper area is too narrow to show the full length of the printed text, it will scroll horizontally.
 
-The typewriter operates at a speed of 8.6 characters per second, one character every four drum cycles. Tab stops are hardwired at every five columns (6, 11, 16, 21, ... 131). The capacity of the typewriter's output buffer is 10,000 lines, which typically provides several hours of printing. When this limit is exceeded, the oldest lines are discarded.
+The typewriter operates at a speed of 8.6 characters per second, one character every four drum cycles. Tab stops are hardwired at every five columns (6, 11, 16, 21, ... 126). The capacity of the typewriter's output buffer holds 10,000 lines, which typically provides several hours of printing. When this limit is exceeded, the oldest lines are discarded.
 
-When the emulator's browser window has the input focus (i.e., it is the currently selected window or tab on your desktop), keystrokes on your workstation keyboard will be echoed on the "paper," but unless the **ENABLE** switch is on or a program has initiated a command for typewriter input, these keystrokes will be ignored by the emulator. See [ENABLE Switch](#enable-switch) above for information on its use with the keyboard.
+When the emulator's browser window has the input focus (i.e., it is the currently selected window or tab on your desktop), keystrokes on your workstation keyboard will be echoed on the "paper," but unless the processor is in a state to accept keyboard input, keystrokes will be ignored and the typewriter cursor will flash momentarily.
 
-When a program has executed a Type In input/output command, the **INPUT-OUTPUT** lamps on the Control Panel will have the configuration 01100. If the **ENABLE** switch is off, keystrokes on your workstation keyboard will be accepted for data entry. Only the 0-9, U-Z, -, /, S, **TAB**, and **RETURN** keys will be recognized in this mode. When typing letters, upper- and lower-case are considered equivalent. Note that while the period (.) character can be generated on output, that key is ignored on input.
+Note that while the period (.) character can be generated on output, that character cannot be entered during input. The period shared the same physical key as the slash (/), however, and the shift key did not affect how the keystrokes were interpreted, so on input from the typewriter a period is interpreted as a slash. This special treatment of the period is only done for typewriter input -- periods entered from paper tape are ignored.
+
+When the **ENABLE** switch is on the emulator will interpret keystrokes as special commands to the processor or I/O subsystem. Only certain keystrokes are valid with the **ENABLE** switch; other keystrokes are ignored and will result in a cursor flash. See [ENABLE Switch](#enable-switch) above for information on its use with the keyboard and the keystrokes that are valid with it.
+
+When a program has executed a Type In input/output command, the **INPUT-OUTPUT** lamps on the Control Panel will have the configuration 01100. If the **ENABLE** switch is off, keystrokes on your workstation keyboard will be accepted for data entry. Only the **0** through **9**, **U** through **Z**, **-**, **/**, **S**, **TAB**, and **RETURN** keys will be recognized in this mode; all other keystrokes are treated as invalid and will result in a cursor flash. When typing letters, upper- and lower-case are equivalent.
 
 Entering data into the system using the typewriter keyboard requires specific actions on your part to manage the buffering of the data on the drum and to terminate the input/output operation. See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, sections "CONTROL KEYS (with Enable Switch Off)" and "DATA INPUT KEYS," both starting on page 24, for information on using the typewriter keyboard for data entry.
 
@@ -221,7 +225,7 @@ To save the contents of the typewriter paper, click the three-bar ("hamburger") 
 
 **Close** &ndash; Simply closes the panel.
 
-Finally, note that since the basic G-15 was capable only of hexadecimal input and output, the typewriter cannot be used by G-15 software for general alphanumeric text input and output. The optional AN alphanumeric accessory mentioned above was capable of handling full alphanumeric text. One variant of this accessory, the ANC-1 (which the emulator does not presently support), allowed the typewriter to accept and print full alphanumeric text under program control.
+Finally, note that since the basic G-15 was capable only of hexadecimal input and output, the typewriter cannot be used by G-15 software for general alphanumeric text input and output. The optional AN alphanumeric accessory mentioned above was capable of handling full alphanumeric text. One variant of this accessory, the ANC-2 (which the emulator does not presently support), allowed the typewriter to accept and print full alphanumeric text under program control.
 
 
 ## Diagnostic Panel
