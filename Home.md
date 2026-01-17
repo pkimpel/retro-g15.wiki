@@ -1,4 +1,4 @@
-## Retro-G15 Project Wiki
+# Retro-G15 Project Wiki
 
 This wiki contains set-up and operating instructions for the retro-g15 emulator, an implementation of the Bendix G-15D computer system.
 
@@ -8,12 +8,9 @@ Click on a link below or select from the table of contents to the right to show 
       * [[Getting Started|GettingStarted]]
   * Emulator Operations
       * [[Using the Control Panel|UsingTheControlPanel]]
-  <!--
-      * [[Using the SPO, Teletype, and Paper Tape|UsingTheSPOAndPaperTape]]
-      * [[Using the Cardatron|UsingTheCardatron]]
-      * [[Using the Magnetic Tape Drive|UsingMagneticTape]]
-   -->
-
+      * [[Using the Typewriter|UsingTheTypewriter]]
+      * [[Using Paper Tape|UsingPaperTape]]
+      * [[Using the Diagnostic Features|UsingTheDiagnosticFeatures]]
 
 | Related Sites | URL |
 | ------------- | ----- |
