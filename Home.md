@@ -6,10 +6,12 @@ Click on a link below or select from the table of contents to the right to show 
 
   * Emulator Set Up
       * [[Getting Started|GettingStarted]]
+      * [[Configuring the Emulator|ConfiguringTheEmulator]]
   * Emulator Operations
       * [[Using the Control Panel|UsingTheControlPanel]]
       * [[Using the Typewriter|UsingTheTypewriter]]
       * [[Using Paper Tape|UsingPaperTape]]
+      * [[Using the Plotter|UsingThePlotter]]
       * [[Using the Diagnostic Features|UsingTheDiagnosticFeatures]]
 
 | Related Sites | URL |

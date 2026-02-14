@@ -12,13 +12,34 @@ To set up and use the web-based emulator, you will need to do the following thin
   * Use a suitable web browser -- at present that means Mozilla Firefox, Google Chrome, Apple Safari, or the newer version of Microsoft Edge that is based on WebKit. See the following section on [The Web Browser](#the-web-browser).
   * Optionally, download and set up the emulator files on a web server. Instead of using your own web server, however, you can run the emulator from our hosting site. See the following sections on [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files).
   * In your web browser, access the **`webUI/G15.html`** home page on the web server to run the emulator. See the following section on [Starting the Emulator](#starting-the-emulator).
+  * For information on configuring the emulator and its input/output devices, see [Configuring the Emulator](#configuring-the-emulator).
 
 
 ## The Web Browser
 
-The retro-g15 emulator must be run in a modern web browser, as we are taking advantage of many features in HTLM5, its related DOM APIs, and CSS 3. It should run fine on any of the popular modern browsers. It has been tested in Mozilla Firefox, Google Chrome, and Microsoft Edge under Windows, and in Apple Safari under OS X. The emulator does not work in Microsoft Internet Explorer or the original versions of Microsoft Edge that are not based on WebKit.
+The retro-g15 emulator must be run in a modern web browser, as we are taking advantage of many features in HTLM5, its related DOM APIs, and CSS 3. It should run fine on any reasonably-recent version of the popular modern browsers. It has been tested in Mozilla Firefox, Google Chrome, and Microsoft Edge under Windows, and in Apple Safari under OS X. The emulator does not work in Microsoft Internet Explorer or the original versions of Microsoft Edge that are not based on WebKit.
 
-You will need a reasonably powerful workstation for the browser. Emulation of the G-15 instructions requires almost nothing, but update of the panels and I/O devices can be graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display. The minimal system configuration should run on tablets and smart phones, but you will need to use an external keyboard.
+You will need a reasonably powerful workstation for the browser. Emulation of the G-15 instructions requires very little, but update of the panels and I/O devices can be graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display, multiple displays, or both.
+
+### Allowing Pop-up Windows
+
+By default, most modern browsers restrict the ability of a web page to open additional windows on the screen. The primary reason for this is to prevent advertisements from opening pop-up windows all over your screen. Depending on its configuration, however, the retro-g15 emulator may open one or more pop-up windows, and for good reasons. It will not function properly if these windows are blocked from opening.
+
+There are separate windows for the main Control Panel and for each of the non-standard I/O devices. The typewriter and integrated paper tape reader and punch are standard devices, are part of the Control Panel, and their configuration cannot be changed. Implementing other devices as separate windows supports variable configurations and allows you to move and overlap windows on the screen, which is especially important if you have a smaller screen. You can also minimize individual windows if you don't need to see them, and restore them later as necessary.
+
+If windows do not open when you start the emulator, or you get an alert that windows are not opening, you will need to enable pop-ups for the host from which the emulator is loaded. You should only need to do this once for a given host and browser on your workstation.
+
+Most browsers will allow you to completely disable pop-up window blocking, but allowing any page to open pop-ups by default is usually not a good idea. Most browsers will also allow you to selectively allow or disallow pop-ups based on the host name from which the page originated. If you are using our hosting server, that domain name is `www.phkimpel.us`. If you are running the emulator from a local web server on your workstation, the domain is usually `localhost` or the loop-back IP address, `127.0.0.1`.
+
+  * In Google Chrome, open the Settings tab from the menu. On that tab, select "Privacy and Security" from its menu, then select "Site settings" from the list of options that displays. Scroll down the list of settings and click the entry for "Pop-ups and redirects." On the resulting display, under "Allowed to use pop-ups and redirects," you can add domain names in fully-qualified format, e.g., "https://www.phkimpel.us", including "www." if necessary.
+  * In Mozilla Firefox, open the Settings tab from the menu. On that tab select "Privacy & Security" from the list on the left. On the right side of that tab, scroll down to "Permissions" and find the line for "Block pop-up windows." The check box on that line controls the global pop-up setting for the browser. If it is ticked, click the **Exceptions...** button to the right. That will open a dialog on which you can enter domain names and indicate they are allowed to open pop-ups.
+  * In Microsoft Edge, open the "Settings" tab from the menu. On that tab, select "Cookies and site permissions" from its menu, and from the resulting list select "Pop-ups and redirects." On the view that opens you can add domain names that are allowed to open pop-ups, using the same format as for Chrome.
+  * In Apple Safari for OS X, go to the site where the emulator is hosted and display the home page, but don't start the emulator yet. Open the Safari Preferences panel and click on the "Websites" tab. In the list on the left of that tab select "Pop-up Windows." In the list on the right of that tab, under "Currently Open Websites," you should see the host name for the emulator's site, probably with a setting of "Block and Notify." Change that to "Allow." The global setting for the browser is below that list: "When visiting other websites." You will normally want to set that to "Block and Notify."
+
+### Mobile Devices
+
+Note that the emulator will not work properly in most mobile devices, including smart phones and tablets, as the browsers for those do not support multiple active windows or a continuously-active keyboard. The minimal system configuration _may_ run on tablets and smart phones, but you will need to use an external keyboard.
+
 
 ## The Web Server
 
@@ -28,7 +49,9 @@ The easiest way to use the emulator is to load it from the web site we have set 
 
 The web server is needed only to load the emulator into your local workstation. Once the emulator is loaded and running, it requires no further access to the server.
 
-If you choose not to use our hosting site, or some other site that is already set up to serve the emulator files, you will need to configure a web server and load the emulator files to it. See the appendix [Setting Up a Web Server](#setting-up-a-web-server) for the necessary information. The emulator will likely not run directly from your local file system, although it can be turned into a standalone application using [Electron](https://www.electronjs.org/).
+If you choose not to use our hosting site, or some other site that is already set up to serve the emulator files, you will need to configure a web server and load the emulator files to it. See the appendix [Setting Up a Web Server](#setting-up-a-web-server) for the necessary information.
+
+The emulator will likely not work properly if run directly from your local file system, although it can be turned into a standalone application using [Electron](https://www.electronjs.org/).
 
 
 # Starting the Emulator
@@ -50,25 +73,30 @@ The emulator home page should look similar to this:
 
 ![retro-g15 Emulator Home Page](images/retro-g15-Home-Page.png)
 
-When you start the emulator, it will overlay the home page with the emulator's Control Panel. The browser window may be resized and moved around your screen in any way you wish.
+When you start the emulator, it will overlay the home page with the emulator's Control Panel. Depending on the currently-established configuration, it may open other sub-windows for I/O devices. These window may be resized and moved around your screen in any way you wish.
 
-You may _minimize_ the window, but **_do not close it_** -- this will terminate the emulator and discard any output you may have generated. The emulator _may_ display an alert if you attempt to close its window, but this is browser-dependent. Most modern browsers will display a close alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
+You may _minimize_ these windows, but **_do not close them_** &ndash; closing I/O device windows will render those devices unusable until the emulator is restarted, and closing the Control Panel window will terminate the emulator and discard any output you may have generated. The emulator _may_ display an alert if you attempt to close its windows, but this is browser-dependent. Most modern browsers will display a close-window alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
 
-In addition, while the emulator is running, it is not a good idea to minimize the control panel window or make another tab active in that window. Current versions of at least Firefox and Chrome slow down the execution of scripts running from minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly. It is best to open the home page in its own window.
+In addition, while the emulator is running, it is not a good idea to minimize the Control Panel window or make another tab active in that window. Current versions of at least Firefox and Chrome slow down the execution of scripts running from minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly. It is best to open the home page in its own window and not allow any other application's window to completely cover the home page/Control Panel window.
 
 
 # Next Steps
 
-When it initializes, the emulator preloads the Paper Tape Reader with an image of a bootable paper tape containing the PPR (Program Preparation Routine) utility program. To run this utility immediately after starting the emulator, do the following:
+When you initialize the emulator from the home page, it automatically "powers on." The emulator preloads the Paper Tape Reader with an image of a bootable paper tape containing the PPR (Program Preparation Routine) utility program. To run this utility immediately after starting the emulator, do the following:
 
-  * Click the green **RESET** button on the Control Panel. The system will read two blocks from the tape image, the Number Track required by the hardware and the PPR loader.
+  * Click the green **RESET** button on the Control Panel. After a few seconds, the emulator will emit two clicks, the **DC** lamp will gradually turn red, and then the emulator will read two blocks from the tape image &ndash; the Number Track required by the hardware and the PPR loader. Once the second block is read, the green **READY** lamp will light and the emulator will be ready to use.
   * Click the **GO** button of the **COMPUTE** switch, which will run the loader and read four more blocks from the tape image.
   * Set the **COMPUTE** switch back to its middle (off) position.
-  * Press and hold the ESC key (in the emulator, this works like a shift key) to turn on the **ENABLE** switch, press the "`p`" key, and then release the ESC key. This will load the next block of the tape containing decimal conversion and input control routines.
-  * Set the **COMPUTE** switch back to the **GO** position.
+  * Optionally, you can load PPR's decimal conversion and input control routines, but this is not required. To do so:
+    * Press and hold the ESC key (in the emulator, this works like a shift key) to turn on the **ENABLE** switch, press the "`p`" key, and then release the ESC key.
+    * Set the **COMPUTE** switch back to the **GO** position, which will load the next blocks of tape containing those routines.
   * See the _[G-15 Operating Manual](http://bitsavers.org/pdf/bendix/g-15/G15_Operating_Man_Jul59.pdf)_, Part II, "DIRECT CONTROL OF COMPUTER OPERATION," for details.
 
-This preloaded tape image is provided as a convenience. If you wish to load different software, before clicking **RESET**, click the **UNLOAD** button on the right-hand side of the reader's progress bar, use the file picker control to load the tape image you wish, and then click **RESET**. Note that when you click the **RESET** button, the system expects you to have a tape image loaded that has as its first block the data for the system's Number Track. The system reset process reads that block and loads it to the appropriate line on the drum, then reads one more block into memory. This second block is typically a loader for another program.
+This preloaded tape image is provided as a convenience. If you wish to load different software, then before clicking **RESET**, click the **UNLOAD** button on the right-hand side of the reader's progress bar, use the file picker control to load the tape image you need, and then click **RESET**. Note that when you click the **RESET** button, the system expects you to have a tape image loaded that has as its first block the data for the system's Number Track. The system reset process reads that block and loads it to the appropriate line on the drum, then reads one more block into memory. This second block is typically a loader for another program.
+
+Except for any data loaded initially from the paper-tape reader, the initial values of words in the emulator's drum memory cannot be relied upon.
+
+The default configuration for the emulator includes the typewriter, paper-tape reader, and paper-tape punch. To modify this default configuration, click the **Configure System** button on the home page before starting the emulator. This button is active only when the emulator is "powered off." See [Configuring the Emulator](ConfiguringTheEmulator) for more information.
 
 To shut down the emulator, _double-click_ the **OFF** button next to the red **DC** lamp. This will stop the processor if it is running and discard any unsaved output.
 
@@ -114,7 +142,7 @@ If you want to set up your own web server, the easiest way to obtain the emulato
 
 The emulator is hosted in two directories of files:
 
-  * **`emulator/`** contains the Processor and Drum modules, plus others.
+  * **`emulator/`** contains the Processor and Drum modules, plus various utility modules.
   * **`webUI/`** contains everything else you need to run the system. In particular, it contains the Control Panel user interface and the peripheral device drivers.
 
 A third directory, **`software/`**, contains source and object code for the software projects and miscellaneous utilities that have been developed with the emulator. These are described in other wiki articles and the `README` files embedded within their directories.

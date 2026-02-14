@@ -8,17 +8,21 @@ The paper tape reader is represented near the top of the [[Control Panel|UsingTh
 
 To use the reader, select the format for the tape image from the list, then click the file picker's **Browse** or **Choose Files** button and select one or more image files from your local system. The contents of the file(s) will be read into the reader's internal buffer, which is an analog to the tape cartridge used on a real G-15. The image data in the buffer will be read into the processor when the system executes a PHOTO TAPE READ instruction or you manually initiate a read using and **ENABLE**+`p` keystroke command.
 
-The pull-down list supports the following tape image selections:
-  - **Auto** &ndash; loads the tape image according to the format specified by the file name extension. The extensions recognized are `.pti`, `.ptr`, and `.pt`, as discussed next. All other extensions are treated as if they were `.pti`.
+The pull-down list supports the following tape image format selections:
+  - **Auto** &ndash; loads the tape image according to the format specified by the file name extension. The reader recognizes extensions `.pti`, `.ptr`, and `.pt`. All other extensions are treated as if they were `.pti`.
   - **.pti** &ndash; loads the tape image as text where the tape frames are represented by ASCII characters.
   - **.ptr** &ndash; loads the tape image as binary data where each tape frame is represented by a single byte with the punch pattern in the low-order five bits of the byte.
   - **.pt** &ndash; loads the tape image as an alternate binary format, similar to `.ptr`, but with the order of the bits in each byte reversed.
 
 See [Paper Tape Image Files](#paper-tape-image-files) below for details on these image file formats.
 
-You can load multiple tape image files into the reader. They will be concatenated in the reader's buffer in the order loaded and will behave as one long tape image. Loading a new tape image into the reader once any existing image data in the buffer has been read to its end replaces the existing image data with the new image instead of appending to it. When loading as **Auto**, each file is loaded according to its file name extension. When loading as one of the specific formats, each file is loaded according to the selected format type.
+You can load multiple tape image files into the reader. They will be concatenated in the reader's buffer in the order loaded and will behave as one long tape image. When loading as **Auto**, each file is loaded according to its file name extension. When loading as one of the specific formats, each file is loaded as that format type.
 
 Note, however, that if you select multiple files at once in the file picker control, the order in which the files are loaded is determined by the operating system and browser being used. If you need to control the order of the image data in the buffer, select the files one at a time with separate invocations of the file picker.
+
+~~Loading a new tape image into the reader once any existing image data in the buffer has been read to its end replaces the existing image data with the new image instead of appending to it.~~ [removed in v1.13]
+
+Selecting image files always appends their contents to the reader's internal buffer. Once one or more image files are loaded into the reader, the only way to remove them and empty the buffer is to click the reader's **UNLOAD** button.
 
 The progress meter shows how much unread data is still in the buffer. The meter bar will be all the way to the right after an image file is loaded into an empty buffer and will shrink to the left as the data is read, proportionate to the amount of data left in the buffer.
 
