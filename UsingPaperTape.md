@@ -11,8 +11,8 @@ To use the reader, select the format for the tape image from the list, then clic
 The pull-down list supports the following tape image format selections:
   - **Auto** &ndash; loads the tape image according to the format specified by the file name extension. The reader recognizes extensions `.pti`, `.ptr`, and `.pt`. All other extensions are treated as if they were `.pti`.
   - **.pti** &ndash; loads the tape image as text where the tape frames are represented by ASCII characters.
-  - **.ptr** &ndash; loads the tape image as binary data where each tape frame is represented by a single byte with the punch pattern in the low-order five bits of the byte.
-  - **.pt** &ndash; loads the tape image as an alternate binary format, similar to `.ptr`, but with the order of the bits in each byte reversed.
+  - **.pt** &ndash; loads the tape image as binary data where each tape frame is represented by a single byte with the punch pattern in the low-order five bits of the byte.
+  - **.ptr** &ndash; loads the tape image as an alternate binary format, similar to `.pt`, but with the order of the bits in each byte reversed.
 
 See [Paper Tape Image Files](#paper-tape-image-files) below for details on these image file formats.
 
@@ -108,18 +108,20 @@ To allow identification and descriptive information to be included in the file, 
 Any comments, or any characters in the file other than those specified above, are simply ignored by the reader and do not materially affect the speed with which the file will be read. When saving the image buffer as .pti, the punch will format an ASCII new-line sequence after each "/" or "S" code, which will then be ignored by the reader on input. This is done to enhance the readability of the resulting text file.
 
 
-### PTR Format (.ptr)
+### PT Format (.pt)
 
-PTR images are a binary byte stream. Each tape frame is represented by one byte with the five-level tape code represented in the low-order five bits of the byte, thus:
+PT images are a binary byte stream. Each tape frame is represented by one byte with the five-level tape code represented in the low-order five bits of the byte, thus:
 
     _ _ _ 5 4 3.2 1
 
 where the "_" represent high-order bits in the byte that are ignored and should be zero, the digits 1-5 represent channel numbers as defined in the Bendix documentation, and "." is the location of the sprocket hole. In other words, channel 1 is the 2<sup>0</sup> bit and channel 5 is the 2<sup>4</sup> bit. Blank frames are represented a zero bytes.
 
+> _CAUTION:_ The paper tape images on [Paul Pierce's G-15 page](https://www.piercefuller.com/collect/bendix/) presently have an extension of `.pt` but in fact their format is `.ptr`.
 
-### PT Format (.pt)
 
-PT are a binary format similar to PTR that also stores one frame per byte. The difference is that the order of the channel bits is reversed, thus:
+### PTR Format (.ptr)
+
+PTR are a binary format similar to PT that also stores one frame per byte. The difference is that the order of the channel bits is reversed, thus:
 
     _ _ _ 1 2 3.4 5
 

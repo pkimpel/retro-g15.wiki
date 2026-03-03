@@ -56,9 +56,17 @@ This section discusses configuration of the emulator's input/output devices.
 
 ### Model B (Numeric-only) Typewriter
 
-The console typewriter is part of the standard G-15 system configuration. It cannot be excluded from the configuration. The System Configuration window has the settings for the typewriter's left margin, number of columns, and tab stops. By default, these settings are:
+The console typewriter is part of the standard G-15 system configuration. It cannot be excluded from the configuration. The System Configuration window has the settings for the typewriter's left margin, number of columns, and tab stops.
 
-  * Margin-Left 0
+If **Margin Left** in specified in the configuration, it is the 1-relative column in which printing will begin on a line. Specifying a value less than `1` is taken as `1` and specifies no margin.
+
+**Columns** is the number of printable columns beyond the left margin. Values less than `32` are taken as `32`. The total width of a print line is therfore `Margin-Left + Columns - 1` and must not exceed 255.
+
+**Tab Stops** are specified as a list of 1-relative column numbers. Tab stops must be in ascending order. Stop numbers are relative to column 1 on the carriage and not to the left margin. Any tab stops at or before the left margin, or at or beyond the configured total line width, are ignored.
+
+By default, these settings are:
+
+  * Margin-Left 0 (taken as `1`, no margin)
   * Columns 132 (i.e., 132 columns between left and right margin stops, inclusive; the maximum is 255)
   * Tabs at columns 6, 11, 16, 21, 26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76, 81, 86, 91, 96, 101, 106, 111, 116, 121, and 126.
 
@@ -67,12 +75,12 @@ For details, see [Using the Typewriter](UsingTheTypewriter).
 
 ### Paper Tape Reader
 
-The standard paper-tape reader is part of the Control Panel and cannot be excluded from the configuration. For details, see [Using Paper Tape](UsingPaperTape).
+The standard paper-tape reader is part of the Control Panel and cannot be excluded from the configuration. It has no configurable options. For details, see [Using Paper Tape](UsingPaperTape).
 
 
 ### Paper Tape Punch
 
-The standard paper-tape punch is part of the Control Panel and cannot be excluded from the configuration. For details, see [Using Paper Tape](UsingPaperTape).
+The standard paper-tape punch is part of the Control Panel and cannot be excluded from the configuration. It has no configurable options. For details, see [Using Paper Tape](UsingPaperTape).
 
 
 ### G-15 Plotter
@@ -82,9 +90,9 @@ The PA-3 plotter has these settings:
   * **None** excludes the device from the configuration.
   * **PA-3: 11-inch carriage** includes the device in the configuration.
 
-The plotter has an option to scale the plot. The default 50% setting draws two plotter steps per screen pixel. The 100% setting draws one plotter step per pixel, but this causes the plotter window to be almost twice as wide on the screen as compared to the 50% setting, unless the **Persistent Window Positions** option described above is selected, in which case the window's retained size will be used. See the [Using the Plotter](UsingThePlotter) wiki page for more information on plot orientation and scaling.
+The plotter has an option to scale the plot. The default 50% setting draws two plotter steps per screen pixel. The 100% setting draws one plotter step per pixel, but this causes the plotter window to be almost twice as wide on the screen as compared to the 50% setting &ndash; unless the **Persistent Window Positions** option described above is selected, in which case the window's retained size will be used. See the [Using the Plotter](UsingThePlotter) wiki page for more information on plot orientation and scaling.
 
-The plotter used some obscure or undefined G-15 instruction formats to control the plotter. Because of this, programs written for a G-15 without a plotter may run differently (and perhaps incorrectly) on a system with a plotter, and vice versa. You may need to exclude the plotter in order to get some programs to run properly. See the wiki page for details.
+The plotter used some obscure or previously unspecified G-15 instruction formats to control the plotter. Because of this, programs written for a G-15 without a plotter may run differently (and perhaps incorrectly) on a system with a plotter, and vice versa. You may need to exclude the plotter in order to get some programs to run properly. See the wiki page for details.
 
 
 ## Multiple Display Window Positioning
@@ -110,7 +118,7 @@ The emulator maintains window position and size information for each of its wind
 
   * Multiple -- enabled when **Persistent Window Positions** and **Use Multi-Screen Positioning** are ticked in the configuration, your workstation has multiple display devices, and the browser supports the Window Management API. This is intended to support multi-monitor configurations.
 
-The emulator persists window size and position information across emulator restarts separately for Single and Multiple modes, but not Auto mode. This allows you to maintain different window configurations for single- and multiple-display workstation configurations, e.g., a laptop that you use at your desk with one or more additional displays, but also standalone with only the laptop's screen.
+The emulator persists window size and position information across emulator restarts separately for Single and Multiple modes, but not for Auto mode. This allows you to maintain different window configurations for single- and multiple-display workstation configurations, e.g., a laptop that you use at your desk with one or more additional displays, but also standalone with only the laptop's screen.
 
 If neither check box is ticked, the browser will use "Auto" mode positioning. Windows will be positioned automatically. If you have multiple monitors, the windows should be placed on the same display as the main window.
 

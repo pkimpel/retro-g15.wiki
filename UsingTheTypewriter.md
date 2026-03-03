@@ -2,15 +2,23 @@
 
 The typewriter device used with the G-15 was a modified IBM Model B electric typewriter. Various carriage widths were available, ranging from 80 to about 300 columns.
 
-The white area below the Control Panel represents the "paper" of the typewriter.  The emulator models a 132-column carriage. The width of the paper area will adjust to the width of the browser window, but will not increase beyond the width necessary to display a 132-character line. If the paper area is too narrow to show the full width of the printed text, it will scroll horizontally.
+The white area below the Control Panel represents the "paper" of the typewriter.
 
 ![G-15 Typewriter Panel](images/Typewriter-Panel.png)
 
-The typewriter operates at a speed of 8.6 characters per second, one character every four G-15 drum cycles. Tab stops are hardwired at every five columns (6, 11, 16, 21, ... 126). The capacity of the typewriter's output buffer holds 10,000 lines, which typically provides several hours of printing. When this limit is exceeded, the oldest lines are discarded.
+The emulator models a variable-width carriage as specified in the [[system configuration|ConfiguringTheEmulator]] using the following parameters:
+
+  * **Margin Left** is the 1-relative column in which printing will begin on a line. Specifying a value less than `1` is taken as `1` and indicates no margin. The default is no margin.
+  * **Columns** is the number of printable columns _beyond the left margin_. Values less than `32` are taken as `32`. The total width of a print line is therfore (`Margin-Left + Columns &ndash; 1`) and must not exceed 255. The default is 132 columns.
+  * **Tab Stops** are specified as a list of 1-relative column numbers. Tab stops must be in ascending order. Stop numbers are relative to column 1 on the carriage and not to the left margin. Any tab stops at or before the left margin, or at or beyond the configured total line width, are ignored. By default, tab stops are set at every five columns (i.e., 6, 11, 16, 21,... 126).
+
+The width of the paper area will adjust to the width of the browser window, but will not increase beyond the width necessary to display the configured total line width. If the paper area is too narrow to show the full width of the printed text, it will scroll horizontally.
+
+The typewriter operates at a speed of 8.6 characters per second, one character every four G-15 drum cycles. The capacity of the typewriter's output buffer is 10,000 lines, which typically provides several hours of printing. When this limit is exceeded, the oldest lines are discarded.
 
 When the emulator's browser window has the input focus (i.e., it is the currently selected window or tab on your desktop), keystrokes on your workstation keyboard will be echoed on the "paper," but unless the processor is in a state to accept keyboard input, keystrokes will be ignored and the typewriter cursor will flash momentarily.
 
-When the **ENABLE** switch is in the **ON** position, the emulator will interpret keystrokes as special commands to the processor or I/O subsystem. Only certain keystrokes are valid with the **ENABLE** switch; other keystrokes are ignored and will result in a cursor flash. The `ESC` key can be used as a shortcut to turn on the **ENABLE** switch. See [[ENABLE Switch|UsingTheControlPanel#enable-switch]] on the Control Panel page for information on the switch's use with the keyboard and the keystrokes that are valid with it.
+When the **ENABLE** switch is in the **ON** position, the emulator will interpret keystrokes as special commands to the processor or I/O subsystem. Only certain keystrokes are valid with the **ENABLE** switch; other keystrokes are ignored and will result in a cursor flash. The `ESC` key can be used like a shift key as a shortcut to turn on the **ENABLE** switch. See [[ENABLE Switch|UsingTheControlPanel#enable-switch]] on the Control Panel page for information on the switch's use with the keyboard and the keystrokes that are valid with it.
 
 When a program has executed a TYPE IN input/output command, the **INPUT-OUTPUT** lamps on the Control Panel will have the configuration 01100. If the **ENABLE** switch is off, keystrokes on your workstation keyboard will be accepted for data entry. Only the `0` through `9`, `u` through `z`, `-`, `/`, `s`, `TAB`, and `RETURN` keys will be recognized in this mode; all other keystrokes are treated as invalid and will result in a cursor flash. When typing letters, upper- and lower-case are equivalent.
 
@@ -41,7 +49,7 @@ The Typewriter is the primary means for input of instructions and data into the 
 
 As useful as PPR and Intercom were for this task in the 1950s and '60s, they were hardly either easy or quick to use, especially compared to the composing and editing tools we have today. Therefore, it would be nice to be able to prepare some of this input off line using a modern editor and then effectively "paste" it into the Typewriter.
 
-The Typewriter has a feature called **Type-O-Matic** that supports this concept. It allows you to prepare text representing a sequence of keystrokes using your favorite application and then literally copy/paste that sequence into the Typewriter. That sequence will then be "played" by the Typewriter as if you had entered those keystrokes directly. The playback occurs at the Typewriter's speed of 8.6 characters/second.
+The Typewriter has a feature called **Type-O-Matic** that supports this concept. It allows you to prepare text representing a sequence of keystrokes using your favorite text editor and then literally copy/paste that sequence into the Typewriter. That sequence will then be "played" by the Typewriter as if you had entered those keystrokes directly. The playback occurs at ten times the Typewriter's speed, or 86 characters/second.
 
 Typically you would enter the text into a standard text editor and copy/paste it into the Typewriter from there. You can of course save the text in a file and open it again later for modification or reentry into the G-15. At present, the Type-O-Matic supports only copy/paste &ndash; it will not read a text file directly.
 
